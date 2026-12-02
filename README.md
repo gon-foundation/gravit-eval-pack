@@ -5,7 +5,7 @@ trusting us?** This repository is the answer. One command fetches the public cod
 versions, runs it, and prints every result. Nothing in the results was typed by hand.
 
 ```bash
-git clone https://github.com/gravit-open-network-foundation/gravit-eval-pack
+git clone https://github.com/gon-foundation/gravit-eval-pack
 cd gravit-eval-pack
 make eval                    # Python ≥ 3.10 (picked automatically if installed); or:
 docker build -t gravit-eval . && docker run --rm gravit-eval
@@ -13,8 +13,8 @@ docker build -t gravit-eval . && docker run --rm gravit-eval
 
 ## What it checks
 
-1. **Verifier conformance.** All 54 golden vectors of the
-   [Gravit Verifier](https://github.com/gravit-open-network-foundation/verifier) v0.7.0 (the
+1. **Verifier conformance.** All 60 golden vectors of the
+   [Gravit Verifier](https://github.com/gon-foundation/verifier) v0.8.0 (the
    reference implementation of VEDS-00 / GEVP) are replayed and compared byte for byte,
    including each content-addressed `decision_id`.
 2. **Adversarial benchmark.** The same vectors grouped by attack class: aggregation laundering
@@ -22,7 +22,7 @@ docker build -t gravit-eval . && docker run --rm gravit-eval
    replayed signatures, revoked keys, stale or malformed timestamps, missing provenance, missing
    trust root. For each case: what is claimed, what the verifier decides.
 3. **Consensus under Sybil attack.** The 10x Sybil experiment and the 3000-claim
-   theta_critical calibration of [gravit-grover](https://github.com/gravit-open-network-foundation/gravit-grover)
+   theta_critical calibration of [gravit-grover](https://github.com/gon-foundation/gravit-grover)
    at a pinned commit.
 
 Results: [`BENCHMARK.md`](BENCHMARK.md) and `results/`. CI regenerates both on every change and

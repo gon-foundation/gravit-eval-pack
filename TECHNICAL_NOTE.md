@@ -42,12 +42,12 @@ identical `decision_id` on any machine and in both implementations.
 
 ## 3. Results (from `make eval`)
 
-- **Conformance:** 54 of 54 golden vectors of verifier v0.7.0 reproduced byte for byte.
-- **Adversarial benchmark:** 34 cases in which a Verified Fact is claimed without justification —
+- **Conformance:** 60 of 60 golden vectors of verifier v0.8.0 reproduced byte for byte.
+- **Adversarial benchmark:** 36 cases in which a Verified Fact is claimed without justification —
   aggregation laundering, Sybil or non-independent sources, forged, tampered or replayed
   signatures, revoked keys, stale or malformed timestamps, missing provenance, missing trust root,
   records whose signed verdict is "failed" or "no verdict", and records about different content.
-  The verifier refused all 34, and granted the claim in every legitimate baseline and boundary case.
+  The verifier refused all 36, and granted the claim in every legitimate baseline and boundary case. One further fact claim, an undeclared relay, is granted by design: a known limit, see v0.8.0 below.
 - **Correction (13 Oct 2026).** The earlier version of this note reported "27 of 27 refused" for
   verifier v0.5.0. That was true for the cases tested, but the cases did not cover the signed
   `result` field, and v0.5.0 ignored it: a record signed "check failed" still counted towards a
@@ -59,6 +59,12 @@ identical `decision_id` on any machine and in both implementations.
   number makes the Record malformed. Seven new vectors (classes "One content", "Excluded records",
   "Malformed input"). One earlier case changed outcome: `not_high_impact_missing_hash_ok` signs two
   different hashes and is now a Probabilistic Assessment, so it counts as a refused attack.
+- **Verifier v0.8.0 (released 2 Dec 2026, replayed here 2 Dec).** Malformed Records are excluded identically in
+  Python and Rust. Six new vectors, the 54 earlier ones unchanged. Class "Coverage" (4): outcome classes no earlier
+  vector reached; one is a fact claim and is refused. Class "Relayed provenance (known limit)" (2), reported by
+  James He: a declared relay counts as one root and the fact claim is refused, but an **undeclared** relay reaches
+  Verified Fact. `provenance` is self-reported and the protocol cannot detect this; the vector keeps the limit
+  visible. The benchmark therefore counts 36 refused attacks and one attack that is not refused by design.
 - **Consensus under a 10x Sybil attack** (100 honest versus 1000 Sybil nodes, 30 rounds): the network
   confidence in the true claim reaches 0.9874, and the Sybil stake share falls below 0.001 % by round 9.
 - **theta_critical calibration** (3000 claims): at theta = 0.73, TPR 91.7 %, FPR 7.3 %, ROC AUC 0.856.
@@ -85,7 +91,7 @@ rules from the public ledger alone. The report will be published with the operat
 ## 6. Reproduce
 
 ```bash
-git clone https://github.com/gravit-open-network-foundation/gravit-eval-pack
+git clone https://github.com/gon-foundation/gravit-eval-pack
 cd gravit-eval-pack && make eval
 ```
 

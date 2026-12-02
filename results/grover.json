@@ -1,5 +1,5 @@
 {
- "engine": "gravit-open-network-foundation/gravit-grover (pinned commit)",
+ "engine": "gon-foundation/gravit-grover (pinned commit)",
  "sybil_10x": {
   "confidence_false_final": 0.0125926417736,
   "confidence_true_final": 0.987407358226,
