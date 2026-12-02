@@ -77,8 +77,14 @@ CLASSES = {
     "theta_string_malformed": ("Malformed input", "theta given as a string, with registry"),
     "theta_string_malformed_no_registry": ("Malformed input", "theta given as a string, no registry"),
     "theta_bool_malformed_no_registry": ("Malformed input", "theta given as true, no registry"),
+    "relay_declared_one_root": ("Relayed provenance (known limit)", "declared relay counts as one root"),
+    "relay_undeclared_known_limit": ("Relayed provenance (known limit)", "undeclared relay reaches Verified Fact (protocol cannot detect it)"),
+    "coverage_speculative_unclaimed_no_timestamp": ("Coverage", "no claim, no timestamp: Speculative Claim"),
+    "coverage_speculative_claimed_probabilistic": ("Coverage", "Probabilistic Assessment claimed, Speculative Claim decided"),
+    "coverage_validated_two_demotions": ("Coverage", "high-impact fact claim, two demotions to VALIDATED"),
+    "coverage_validated_unclaimed": ("Coverage", "high-impact, no claim: VALIDATED"),
 }
-VERSION = "v0.7.0"  # must match VERIFIER_TAG in the Makefile
+VERSION = "v0.8.0"  # must match VERIFIER_TAG in the Makefile
 
 
 def verifier_vectors() -> dict:
@@ -105,7 +111,7 @@ def verifier_vectors() -> dict:
             "unjustified_claim_refused": v["claimed_state"] == "Verified Fact" and got["final_epistemic_state"] != "Verified Fact",
             "reproduced_byte_for_byte": got == v["expected"], "decision_id": got["decision_id"],
         })
-    return {"verifier": f"gravit-open-network-foundation/verifier {VERSION}", "vectors": rows}
+    return {"verifier": f"gon-foundation/verifier {VERSION}", "vectors": rows}
 
 
 def grover() -> dict:
@@ -120,7 +126,7 @@ def grover() -> dict:
     cal = json.loads((out / "theta-calibration-summary.json").read_text())
     (out / "theta-calibration.jsonl").unlink()  # 3000 records; the summary carries their Merkle root
     return {
-        "engine": "gravit-open-network-foundation/gravit-grover (pinned commit)",
+        "engine": "gon-foundation/gravit-grover (pinned commit)",
         "sybil_10x": {"nodes_honest": 100, "nodes_sybil": 1000, "rounds": len(hist),
                       "confidence_true_final": hist[-1]["confidence_true"],
                       "confidence_false_final": hist[-1]["confidence_false"],

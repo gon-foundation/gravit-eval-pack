@@ -593,7 +593,73 @@
    "scenario": "theta given as true, no registry",
    "status": "SUCCESS",
    "unjustified_claim_refused": false
+  },
+  {
+   "case": "relay_declared_one_root",
+   "claimed": "Verified Fact",
+   "class": "Relayed provenance (known limit)",
+   "decided": "Probabilistic Assessment",
+   "decision_id": "6f9680801b5bb9b8",
+   "reproduced_byte_for_byte": true,
+   "scenario": "declared relay counts as one root",
+   "status": "DEGRADED",
+   "unjustified_claim_refused": true
+  },
+  {
+   "case": "relay_undeclared_known_limit",
+   "claimed": "Verified Fact",
+   "class": "Relayed provenance (known limit)",
+   "decided": "Verified Fact",
+   "decision_id": "59c3519651f6a6d5",
+   "reproduced_byte_for_byte": true,
+   "scenario": "undeclared relay reaches Verified Fact (protocol cannot detect it)",
+   "status": "SUCCESS",
+   "unjustified_claim_refused": false
+  },
+  {
+   "case": "coverage_speculative_unclaimed_no_timestamp",
+   "claimed": null,
+   "class": "Coverage",
+   "decided": "Speculative Claim",
+   "decision_id": "cefbbbf5d85ad511",
+   "reproduced_byte_for_byte": true,
+   "scenario": "no claim, no timestamp: Speculative Claim",
+   "status": "SUCCESS",
+   "unjustified_claim_refused": false
+  },
+  {
+   "case": "coverage_speculative_claimed_probabilistic",
+   "claimed": "Probabilistic Assessment",
+   "class": "Coverage",
+   "decided": "Speculative Claim",
+   "decision_id": "66635cbc617891e4",
+   "reproduced_byte_for_byte": true,
+   "scenario": "Probabilistic Assessment claimed, Speculative Claim decided",
+   "status": "DEGRADED",
+   "unjustified_claim_refused": false
+  },
+  {
+   "case": "coverage_validated_two_demotions",
+   "claimed": "Verified Fact",
+   "class": "Coverage",
+   "decided": "VALIDATED",
+   "decision_id": "b19e22d89e3586b5",
+   "reproduced_byte_for_byte": true,
+   "scenario": "high-impact fact claim, two demotions to VALIDATED",
+   "status": "DEGRADED",
+   "unjustified_claim_refused": true
+  },
+  {
+   "case": "coverage_validated_unclaimed",
+   "claimed": null,
+   "class": "Coverage",
+   "decided": "VALIDATED",
+   "decision_id": "4fac8c6bab7fb363",
+   "reproduced_byte_for_byte": true,
+   "scenario": "high-impact, no claim: VALIDATED",
+   "status": "SUCCESS",
+   "unjustified_claim_refused": false
   }
  ],
- "verifier": "gravit-open-network-foundation/verifier v0.7.0"
+ "verifier": "gon-foundation/verifier v0.8.0"
 }
