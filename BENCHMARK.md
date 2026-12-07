@@ -95,3 +95,21 @@ An *attack* is a case where a 'Verified Fact' is claimed but the evidence does n
 - 10x Sybil (100 honest vs 1000 Sybil nodes, 30 rounds): confidence in the true claim 0.9874, in the false claim 0.0126; Sybil stake share at round 9: 0.0006%.
 - theta_critical calibration (3000 claims, seed 20261011): at theta = 0.73, TPR 91.7% (1376/1500), FPR 7.3% (110/1500), ROC AUC 0.856. The rates are identical for every theta in [0.11, 0.78]: after 30 rounds the threshold barely matters; what decides is whether honest evidence outweighs the Sybils. False accepts occur for hard claims, where honest evidence is weak.
 - Merkle root of the 3000-record trace: `sha256:370326aa26d4cf7e5c87fa66e9809e6eeb451a29697ee7c9117b60d5599ac25d`.
+
+## 4. Hybrid signature profile (experimental)
+
+**11 of 11** vectors of the hybrid profile reproduced (verifier commit `266d07b`, not yet in a release): Ed25519 and ML-DSA-65 over the same message, hybrid root signatures on the registry, SLH-DSA-SHA2-128s on daily log roots. Test keys only; the profile is not used for decisions yet, and no key in use carries an ML-DSA key.
+
+| ID | Object | Case | Expected | Got |
+|---|---|---|---|---|
+| H-001 | Evidence Record | Ed25519 and ML-DSA-65 both valid over the same v2 message | admitted | admitted |
+| H-002 | Evidence Record | ML-DSA-65 signature missing | missing_signature_mldsa | missing_signature_mldsa |
+| H-003 | Evidence Record | ML-DSA-65 signature altered (one bit) | bad_signature_mldsa | bad_signature_mldsa |
+| H-004 | Evidence Record | Ed25519 signature altered (one bit), ML-DSA-65 valid | bad_signature | bad_signature |
+| H-005 | Evidence Record | both valid, but ML-DSA-65 signed a different message (theta 0.5) | bad_signature_mldsa | bad_signature_mldsa |
+| H-006 | Evidence Record | both signatures made over the v1 message (domain gravit-evidence-v1) | bad_signature | bad_signature |
+| H-011 | Evidence Record | ML-DSA-65 signature made with a non-empty context string | bad_signature_mldsa | bad_signature_mldsa |
+| H-007 | Verifier Registry | root 1 both valid; root 2 Ed25519 valid but ML-DSA-65 over other bytes: 1 of 2 required | rejected | rejected |
+| H-008 | Verifier Registry | roots 1 and 3 both valid: threshold 2 met | accepted | accepted |
+| H-009 | Daily log root | SLH-DSA-SHA2-128s signature over the daily log root valid | sealed | sealed |
+| H-010 | Daily log root | SLH-DSA-SHA2-128s signature altered (one bit) | bad_signature_slhdsa | bad_signature_slhdsa |

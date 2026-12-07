@@ -7,6 +7,8 @@ Gravit evaluation pack: one command, every number computed here.
    attacker claims, what the verifier decides, and whether the claim was refused.
 3. Sybil resistance of the consensus engine (gravit-grover, pinned commit):
    the 10x Sybil experiment and the theta_critical calibration trace.
+4. Hybrid signature profile (experimental): vectors H-001 to H-011 of the
+   verifier at a pinned commit (Ed25519 + ML-DSA-65, SLH-DSA log roots).
 
 Writes results/*.json and BENCHMARK.md. Exit status 1 on any mismatch.
 """
@@ -19,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VERIFIER = ROOT / ".deps" / "verifier"
 GROVER = ROOT / ".deps" / "grover"
+VERIFIER_HYBRID = ROOT / ".deps" / "verifier-hybrid"
 RESULTS = ROOT / "results"
 
 # golden vector -> (attack class, what the case represents)
@@ -135,7 +138,17 @@ def grover() -> dict:
     }
 
 
-def write_report(v: dict, g: dict) -> None:
+HYBRID_REF = "266d07b7fe6bac0409de81bff43b800935649bd3"  # must match HYBRID_REF in the Makefile
+
+
+def hybrid() -> dict:
+    import os
+    out = subprocess.run([sys.executable, "-m", "eval.hybrid"], cwd=ROOT, check=True, capture_output=True, text=True,
+                         env={**os.environ, "PYTHONPATH": os.pathsep.join([str(VERIFIER_HYBRID), str(ROOT)])})
+    return {"verifier": f"gon-foundation/verifier {HYBRID_REF[:7]} (main, not yet released)", **json.loads(out.stdout)}
+
+
+def write_report(v: dict, g: dict, h: dict) -> None:
     rows = v["vectors"]
     classes = {}
     for r in rows:
@@ -181,6 +194,17 @@ def write_report(v: dict, g: dict) -> None:
         "30 rounds the threshold barely matters; what decides is whether honest evidence outweighs the Sybils. "
         "False accepts occur for hard claims, where honest evidence is weak.",
         f"- Merkle root of the 3000-record trace: `{g['theta_calibration']['merkle_root']}`.",
+        "",
+        "## 4. Hybrid signature profile (experimental)",
+        "",
+        f"**{sum(r['match'] for r in h['vectors'])} of {len(h['vectors'])}** vectors of the hybrid profile reproduced "
+        f"(verifier commit `{HYBRID_REF[:7]}`, not yet in a release): Ed25519 and ML-DSA-65 over the same message, "
+        "hybrid root signatures on the registry, SLH-DSA-SHA2-128s on daily log roots. Test keys only; the profile is "
+        "not used for decisions yet, and no key in use carries an ML-DSA key.",
+        "",
+        "| ID | Object | Case | Expected | Got |",
+        "|---|---|---|---|---|",
+        *[f"| {r['id']} | {r['object']} | {r['case']} | {r['expected']} | {r['got']} |" for r in h["vectors"]],
     ]
     (ROOT / "BENCHMARK.md").write_text("\n".join(lines) + "\n")
 
@@ -191,8 +215,10 @@ def main() -> int:
     (RESULTS / "verifier-vectors.json").write_text(json.dumps(v, indent=1, sort_keys=True) + "\n")
     g = grover()
     (RESULTS / "grover.json").write_text(json.dumps(g, indent=1, sort_keys=True) + "\n")
-    write_report(v, g)
-    ok = all(r["reproduced_byte_for_byte"] for r in v["vectors"])
+    h = hybrid()
+    (RESULTS / "hybrid-vectors.json").write_text(json.dumps(h, indent=1, sort_keys=True) + "\n")
+    write_report(v, g, h)
+    ok = all(r["reproduced_byte_for_byte"] for r in v["vectors"]) and all(r["match"] for r in h["vectors"])
     print((ROOT / "BENCHMARK.md").read_text())
     print("ALL REPRODUCED" if ok else "MISMATCH")
     return 0 if ok else 1

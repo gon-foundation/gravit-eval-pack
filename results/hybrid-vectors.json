@@ -1,0 +1,93 @@
+{
+ "vectors": [
+  {
+   "case": "Ed25519 and ML-DSA-65 both valid over the same v2 message",
+   "expected": "admitted",
+   "got": "admitted",
+   "id": "H-001",
+   "match": true,
+   "object": "Evidence Record"
+  },
+  {
+   "case": "ML-DSA-65 signature missing",
+   "expected": "missing_signature_mldsa",
+   "got": "missing_signature_mldsa",
+   "id": "H-002",
+   "match": true,
+   "object": "Evidence Record"
+  },
+  {
+   "case": "ML-DSA-65 signature altered (one bit)",
+   "expected": "bad_signature_mldsa",
+   "got": "bad_signature_mldsa",
+   "id": "H-003",
+   "match": true,
+   "object": "Evidence Record"
+  },
+  {
+   "case": "Ed25519 signature altered (one bit), ML-DSA-65 valid",
+   "expected": "bad_signature",
+   "got": "bad_signature",
+   "id": "H-004",
+   "match": true,
+   "object": "Evidence Record"
+  },
+  {
+   "case": "both valid, but ML-DSA-65 signed a different message (theta 0.5)",
+   "expected": "bad_signature_mldsa",
+   "got": "bad_signature_mldsa",
+   "id": "H-005",
+   "match": true,
+   "object": "Evidence Record"
+  },
+  {
+   "case": "both signatures made over the v1 message (domain gravit-evidence-v1)",
+   "expected": "bad_signature",
+   "got": "bad_signature",
+   "id": "H-006",
+   "match": true,
+   "object": "Evidence Record"
+  },
+  {
+   "case": "ML-DSA-65 signature made with a non-empty context string",
+   "expected": "bad_signature_mldsa",
+   "got": "bad_signature_mldsa",
+   "id": "H-011",
+   "match": true,
+   "object": "Evidence Record"
+  },
+  {
+   "case": "root 1 both valid; root 2 Ed25519 valid but ML-DSA-65 over other bytes: 1 of 2 required",
+   "expected": "rejected",
+   "got": "rejected",
+   "id": "H-007",
+   "match": true,
+   "object": "Verifier Registry"
+  },
+  {
+   "case": "roots 1 and 3 both valid: threshold 2 met",
+   "expected": "accepted",
+   "got": "accepted",
+   "id": "H-008",
+   "match": true,
+   "object": "Verifier Registry"
+  },
+  {
+   "case": "SLH-DSA-SHA2-128s signature over the daily log root valid",
+   "expected": "sealed",
+   "got": "sealed",
+   "id": "H-009",
+   "match": true,
+   "object": "Daily log root"
+  },
+  {
+   "case": "SLH-DSA-SHA2-128s signature altered (one bit)",
+   "expected": "bad_signature_slhdsa",
+   "got": "bad_signature_slhdsa",
+   "id": "H-010",
+   "match": true,
+   "object": "Daily log root"
+  }
+ ],
+ "verifier": "gon-foundation/verifier 266d07b (main, not yet released)"
+}

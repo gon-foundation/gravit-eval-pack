@@ -24,6 +24,11 @@ docker build -t gravit-eval . && docker run --rm gravit-eval
 3. **Consensus under Sybil attack.** The 10x Sybil experiment and the 3000-claim
    theta_critical calibration of [gravit-grover](https://github.com/gon-foundation/gravit-grover)
    at a pinned commit.
+4. **Hybrid signature profile (experimental).** Vectors H-001 to H-011 of the verifier at a
+   pinned commit: Ed25519 and ML-DSA-65 (FIPS 204) over the same message, hybrid root signatures
+   on the registry, SLH-DSA-SHA2-128s (FIPS 205) on daily log roots. See the verifier's
+   [`docs/post-quantum.md`](https://github.com/gon-foundation/verifier/blob/main/docs/post-quantum.md).
+   Test keys only; the profile is not yet used for decisions.
 
 Results: [`BENCHMARK.md`](BENCHMARK.md) and `results/`. CI regenerates both on every change and
 fails if a single byte differs; a second CI job builds and runs the Docker image.
