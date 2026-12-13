@@ -87,7 +87,7 @@ CLASSES = {
     "coverage_validated_two_demotions": ("Coverage", "high-impact fact claim, two demotions to VALIDATED"),
     "coverage_validated_unclaimed": ("Coverage", "high-impact, no claim: VALIDATED"),
 }
-VERSION = "v0.8.0"  # must match VERIFIER_TAG in the Makefile
+VERSION = "v0.9.0"  # must match VERIFIER_TAG in the Makefile
 
 
 def verifier_vectors() -> dict:
@@ -145,7 +145,7 @@ def hybrid() -> dict:
     import os
     out = subprocess.run([sys.executable, "-m", "eval.hybrid"], cwd=ROOT, check=True, capture_output=True, text=True,
                          env={**os.environ, "PYTHONPATH": os.pathsep.join([str(VERIFIER_HYBRID), str(ROOT)])})
-    return {"verifier": f"gon-foundation/verifier {HYBRID_REF[:7]} (main, not yet released)", **json.loads(out.stdout)}
+    return {"verifier": f"gon-foundation/verifier {HYBRID_REF[:7]} (included in release v0.9.0)", **json.loads(out.stdout)}
 
 
 def write_report(v: dict, g: dict, h: dict) -> None:
@@ -198,7 +198,7 @@ def write_report(v: dict, g: dict, h: dict) -> None:
         "## 4. Hybrid signature profile (experimental)",
         "",
         f"**{sum(r['match'] for r in h['vectors'])} of {len(h['vectors'])}** vectors of the hybrid profile reproduced "
-        f"(verifier commit `{HYBRID_REF[:7]}`, not yet in a release): Ed25519 and ML-DSA-65 over the same message, "
+        f"(verifier commit `{HYBRID_REF[:7]}`, included in release v0.9.0): Ed25519 and ML-DSA-65 over the same message, "
         "hybrid root signatures on the registry, SLH-DSA-SHA2-128s on daily log roots. Test keys only; the profile is "
         "not used for decisions yet, and no key in use carries an ML-DSA key.",
         "",

@@ -89,5 +89,5 @@
    "object": "Daily log root"
   }
  ],
- "verifier": "gon-foundation/verifier 266d07b (main, not yet released)"
+ "verifier": "gon-foundation/verifier 266d07b (included in release v0.9.0)"
 }

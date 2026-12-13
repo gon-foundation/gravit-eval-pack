@@ -661,5 +661,5 @@
    "unjustified_claim_refused": false
   }
  ],
- "verifier": "gon-foundation/verifier v0.8.0"
+ "verifier": "gon-foundation/verifier v0.9.0"
 }

@@ -42,7 +42,7 @@ identical `decision_id` on any machine and in both implementations.
 
 ## 3. Results (from `make eval`)
 
-- **Conformance:** 60 of 60 golden vectors of verifier v0.8.0 reproduced byte for byte.
+- **Conformance:** 60 of 60 golden vectors of verifier v0.9.0 reproduced byte for byte.
 - **Adversarial benchmark:** 36 cases in which a Verified Fact is claimed without justification —
   aggregation laundering, Sybil or non-independent sources, forged, tampered or replayed
   signatures, revoked keys, stale or malformed timestamps, missing provenance, missing trust root,
@@ -65,6 +65,8 @@ identical `decision_id` on any machine and in both implementations.
   James He: a declared relay counts as one root and the fact claim is refused, but an **undeclared** relay reaches
   Verified Fact. `provenance` is self-reported and the protocol cannot detect this; the vector keeps the limit
   visible. The benchmark therefore counts 36 refused attacks and one attack that is not refused by design.
+- **Verifier v0.9.0 (released 7 Dec 2026, replayed here 13 Dec).** The 60 vectors and every `decision_id` are
+  unchanged from v0.8.0. The hybrid signature profile (H-001 to H-011) is now part of this release.
 - **Consensus under a 10x Sybil attack** (100 honest versus 1000 Sybil nodes, 30 rounds): the network
   confidence in the true claim reaches 0.9874, and the Sybil stake share falls below 0.001 % by round 9.
 - **theta_critical calibration** (3000 claims): at theta = 0.73, TPR 91.7 %, FPR 7.3 %, ROC AUC 0.856.
